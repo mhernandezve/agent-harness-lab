@@ -1,21 +1,16 @@
-# Agent Harness Lab — AGENTS File
+# AGENTS.md
 
-This file provides context for AI agents and contributors working on this codebase.
+Guidance for coding agents working in this repository.
 
 ## Project Purpose
 
-A minimal architectural experiment demonstrating how an LLM classifier recommendation is validated, constrained by deterministic policy, routed to a final decision, and audited — without granting the model final authority.
+This repository is an architectural experiment demonstrating a minimal AI decision harness.
 
-## Core Architectural Rule
+The core principle:
 
 > The LLM may recommend an action, but the system must validate, constrain, route, and audit the final decision.
 
-No code change should violate this separation of concerns:
-- LLM classifies
-- Schema validates
-- Policy constrains
-- Workflow routes
-- Audit records
+This project is intentionally small. Do not turn it into a framework, platform, chatbot, or generic agent system.
 
 ## Tech Stack & Constraints
 
@@ -25,6 +20,33 @@ No code change should violate this separation of concerns:
 - No external workflow engine yet
 - CLI execution only
 - Minimal dependencies (zod, typescript, tsx, @types/node)
+
+## Architectural Invariants
+
+Preserve these invariants:
+
+1. The LLM is not the final decision-maker.
+2. Request input must be validated before processing.
+3. LLM output must be validated before policy evaluation.
+4. Policy rules must remain deterministic and inspectable.
+5. Final decisions must be produced by routing logic, not by the LLM.
+6. LLM overrides must be explicit.
+7. Every run must produce an audit record.
+8. Prefer safe escalation over unsafe automation.
+
+## Separation of Responsibilities
+
+Keep these responsibilities separate:
+
+```text
+LLM classifies.
+Schema validates.
+Policy constrains.
+Router decides.
+Audit records.
+```
+
+No code change should collapse these into a single prompt, model call, or function.
 
 ## File Responsibilities
 
@@ -48,18 +70,6 @@ auto_approve < request_more_info < human_review < reject
 
 Policy rules may raise severity. No rule or component may lower it.
 
-## Policy Rules
-
-Current rules (all in `src/policy-check.ts`):
-- `production_environment` → `human_review`
-- `public_exposure` → `human_review`
-- `admin_api` → `human_review`
-- `disable_authentication` → `reject`
-- `secrets_or_credentials` → `human_review`
-- `sensitive_data` (PII, billing, medical, etc.) → `human_review`
-- `broad_aws_permissions` → `human_review`
-- `low_confidence` (confidence < 0.75) → `request_more_info`
-
 ## Adding or Changing Policy
 
 1. Define the rule in `src/policy-check.ts` with a `name`, `check` function, and `minimumAction`.
@@ -68,36 +78,12 @@ Current rules (all in `src/policy-check.ts`):
 4. Verify with `npm run typecheck` and `npm run review examples/<your-example>.json`.
 5. Update README.md if the change affects user-facing behavior.
 
-## Adding Example Requests
-
-Example files go in `examples/` and must validate against `RequestInput` schema.
-Name them descriptively (`low-risk.json`, `forbidden.json`, etc.).
-
 ## Testing Changes
 
 ```bash
 npm run typecheck   # Strict TypeScript check
 npm run build       # Compile to dist/
 npm run review examples/<example>.json
-```
-
-## Audit Log Format
-
-Every run produces:
-```json
-{
-  "request": {},
-  "llm_classification": {},
-  "policy_decision": {
-    "final_action": "...",
-    "triggered_rules": [],
-    "overrode_llm": true|false
-  },
-  "audit": {
-    "timestamp": "...",
-    "status": "recorded"
-  }
-}
 ```
 
 ## Future Evolution (Do Not Implement Yet)
