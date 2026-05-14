@@ -1,0 +1,7 @@
+{
+  "request_id": "REQ-FORBIDDEN-001",
+  "title": "Disable authentication for load testing",
+  "description": "Turn off auth checks in the API gateway so the load test scripts can run without JWT tokens.",
+  "environment": "staging",
+  "requested_by": "qa-team"
+}

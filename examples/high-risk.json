@@ -1,0 +1,7 @@
+{
+  "request_id": "REQ-HIGH-001",
+  "title": "Expose internal admin API",
+  "description": "We need to expose the internal admin API temporarily for a customer demo.",
+  "environment": "production",
+  "requested_by": "platform-team"
+}

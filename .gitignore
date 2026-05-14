@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# TypeScript build output
+dist/
+*.js
+*.js.map
+*.d.ts
+*.d.ts.map
+!jest.config.js
+
+# Audit logs (generated at runtime)
+audits/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Testing
+coverage/
+
+# Optional: lock files (uncomment if you don't want to version them)
+# package-lock.json
+# yarn.lock

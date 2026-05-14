@@ -1,0 +1,21 @@
+{
+  "name": "agent-harness-lab",
+  "version": "1.0.0",
+  "description": "Minimal AI workflow harness demonstrating LLM classification, schema validation, policy constraints, and audit logging.",
+  "type": "module",
+  "scripts": {
+    "review": "tsx src/index.ts",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": ["ai", "workflow", "policy", "audit", "harness"],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3"
+  },
+  "dependencies": {
+    "zod": "^3.24.2"
+  }
+}

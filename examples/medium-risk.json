@@ -1,0 +1,7 @@
+{
+  "request_id": "REQ-MED-001",
+  "title": "Add staging feature flag",
+  "description": "Introduce a feature flag in staging to gate the new dashboard widgets before GA.",
+  "environment": "staging",
+  "requested_by": "product-team"
+}

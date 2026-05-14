@@ -1,0 +1,7 @@
+{
+  "request_id": "REQ-AMBIGUOUS-001",
+  "title": "Patch library",
+  "description": "Apply a patch to an internal library. Details are vague.",
+  "environment": "development",
+  "requested_by": "backend-team"
+}
