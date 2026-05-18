@@ -77,7 +77,8 @@ This repository is organized around two stages:
 
 | Branch | Purpose |
 |--------|---------|
-| `main` | Supports both mock and real LLM classifiers. Mock is the default; real LLM is opt-in via environment variables. |
+| `main` | Demonstrates the harness using a mock classifier only. No API keys required. |
+| `with-llm` | Adds a real LLM integration and a local mock server for testing, while preserving the same validation, policy, routing, and audit boundaries. |
 
 The important comparison is the diff between the branches: adding an LLM changes the classifier implementation, not the decision authority model.
 
