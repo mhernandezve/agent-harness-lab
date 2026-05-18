@@ -182,6 +182,22 @@ npm run review examples/high-risk.json
 
 The LLM classifier uses standard `fetch`, so any OpenAI-compatible endpoint works (OpenAI, Azure OpenAI, local models via LiteLLM/Ollama with an OpenAI proxy, etc.).
 
+### Test with the local mock LLM server (no API costs)
+
+If you want to exercise the full LLM pipeline without spending credits, a local mock server is included:
+
+```bash
+# Terminal 1 — start the mock server
+npx tsx scripts/mock-llm-server.ts
+
+# Terminal 2 — run the harness against it
+export CLASSIFIER_PROVIDER=llm
+export LLM_API_URL=http://localhost:3456/v1/chat/completions
+export LLM_API_KEY=fake-key
+
+npm run review examples/high-risk.json
+```
+
 ### Build and typecheck
 
 ```bash
