@@ -20,8 +20,8 @@ async function main() {
   // 2. Validate request shape
   const request = RequestInput.parse(parsed);
 
-  // 3. Classify using mock LLM
-  const llmResult = classifyRequest(request);
+  // 3. Classify using configured provider
+  const llmResult = await classifyRequest(request);
 
   // 4. Validate classifier output
   const validatedLLM = LLMClassification.parse(llmResult);

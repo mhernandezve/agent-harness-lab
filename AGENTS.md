@@ -54,7 +54,9 @@ No code change should collapse these into a single prompt, model call, or functi
 |------|---------------|
 | `src/schemas.ts` | Single source of truth for Zod schemas and derived types |
 | `src/types.ts` | Re-exports from schemas.ts for convenience |
-| `src/classify-request.ts` | Mock LLM classifier. Deterministic heuristics only. Must never access real LLM APIs. |
+| `src/mock-classifier.ts` | Mock LLM classifier. Deterministic heuristics only. Must never access real LLM APIs. |
+| `src/llm-classifier.ts` | Real LLM integration via standard fetch. Optional; activated by `CLASSIFIER_PROVIDER=llm`. |
+| `src/classify-request.ts` | Classifier selector. Delegates to mock or LLM based on environment. |
 | `src/policy-check.ts` | Deterministic policy engine. Rules raise severity, never lower it. Independent from classifier. |
 | `src/route-decision.ts` | Compares LLM recommendation vs policy requirement. Escalates on low confidence (< 0.75). |
 | `src/audit-log.ts` | Writes structured JSON audit logs to `audits/<request_id>.json` |
@@ -88,7 +90,6 @@ npm run review examples/<example>.json
 
 ## Future Evolution (Do Not Implement Yet)
 
-- Real LLM integration (replace mock classifier)
 - Human approval step (Slack, email, dashboard)
 - Durable workflow engine (Temporal, Inngest, Restate, LittleHorse)
 - Dynamic policy engine (OPA, Cedar)

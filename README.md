@@ -7,7 +7,7 @@ A minimal AI decision harness that demonstrates a critical architectural princip
 
 > **The LLM may recommend an action, but the system must validate, constrain, route, and audit the final decision.**
 
-This version does not call a real LLM. The classifier is mocked on purpose so the harness architecture is visible without API keys, provider-specific code, or model variability.
+The classifier defaults to a deterministic mock so the harness architecture is visible without API keys. A real LLM integration is available via environment configuration and uses standard `fetch`, keeping the codebase dependency-free.
 
 ---
 
@@ -52,7 +52,7 @@ The harness is a lightweight CLI application that accepts a JSON request file an
 
 1. **Load** the request JSON.
 2. **Validate** the request shape using Zod.
-3. **Classify** the request using a mock LLM classifier.
+3. **Classify** the request using the configured classifier (mock or real LLM).
 4. **Validate** the classifier output using Zod.
 5. **Apply** deterministic policy rules.
 6. **Route** to a final decision.
@@ -77,8 +77,7 @@ This repository is organized around two stages:
 
 | Branch | Purpose |
 |--------|---------|
-| `main` | Demonstrates the harness using a mock classifier. No API keys required. |
-| `with-llm` | Replaces the mock classifier with a real LLM integration while preserving the same validation, policy, routing, and audit boundaries. |
+| `main` | Supports both mock and real LLM classifiers. Mock is the default; real LLM is opt-in via environment variables. |
 
 The important comparison is the diff between the branches: adding an LLM changes the classifier implementation, not the decision authority model.
 
@@ -126,7 +125,9 @@ agent-harness-lab/
 │   ├── index.ts              # CLI entry point and orchestration
 │   ├── schemas.ts            # Zod schemas for runtime validation
 │   ├── types.ts              # Central TypeScript exports
-│   ├── classify-request.ts   # Mock LLM classifier
+│   ├── classify-request.ts   # Classifier selector (mock or LLM)
+│   ├── mock-classifier.ts    # Deterministic mock classifier
+│   ├── llm-classifier.ts     # OpenAI-compatible LLM classifier
 │   ├── policy-check.ts       # Deterministic policy engine
 │   ├── route-decision.ts     # Decision routing logic
 │   └── audit-log.ts          # Audit log writer
@@ -162,7 +163,24 @@ npm run review examples/forbidden.json
 npm run review examples/ambiguous.json
 ```
 
-> The current branch uses a mock classifier, so no API keys or external services are required.
+> The default classifier is the mock, so no API keys or external services are required.
+
+### Use a real LLM
+
+Set the provider to `llm` and configure the endpoint:
+
+```bash
+export CLASSIFIER_PROVIDER=llm
+export LLM_API_KEY=sk-...
+export LLM_MODEL=gpt-4o-mini
+
+# Optional: override the API URL for OpenAI-compatible providers
+export LLM_API_URL=https://api.openai.com/v1/chat/completions
+
+npm run review examples/high-risk.json
+```
+
+The LLM classifier uses standard `fetch`, so any OpenAI-compatible endpoint works (OpenAI, Azure OpenAI, local models via LiteLLM/Ollama with an OpenAI proxy, etc.).
 
 ### Build and typecheck
 
@@ -242,7 +260,7 @@ This harness is intentionally minimal. It is an architectural experiment, not a 
 
 ### Real LLM Integration
 
-Replace `classifyRequest` with a call to OpenAI, Anthropic, or a local model. The rest of the pipeline remains unchanged because the LLM output is still validated by Zod and constrained by policy.
+The codebase already supports a real LLM classifier via `CLASSIFIER_PROVIDER=llm`. It uses standard `fetch` against an OpenAI-compatible chat completions endpoint. The rest of the pipeline remains unchanged because the LLM output is still validated by Zod and constrained by policy.
 
 ### Human Approval
 
