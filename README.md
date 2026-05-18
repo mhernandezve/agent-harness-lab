@@ -7,7 +7,7 @@ A minimal AI decision harness that demonstrates a critical architectural princip
 
 > **The LLM may recommend an action, but the system must validate, constrain, route, and audit the final decision.**
 
-The classifier defaults to a deterministic mock so the harness architecture is visible without API keys. A real LLM integration is available via environment configuration and uses standard `fetch`, keeping the codebase dependency-free.
+This branch (`with-llm`) extends the harness with a real LLM integration via standard `fetch`. The classifier defaults to a deterministic mock, so no API keys are required out of the box. Activating the real LLM is opt-in via environment variables. The codebase remains dependency-free.
 
 ---
 
@@ -106,7 +106,7 @@ This README is also context for coding agents working on the repo.
   - policy evaluation
   - routing
   - audit logging
-- Future real LLM integration must not bypass Zod validation.
+- Real LLM integration must not bypass Zod validation.
 - Future workflow engine integration must not move final decision authority into the LLM.
 - Future policy changes should remain deterministic, testable, and auditable.
 - Provider-specific LLM code should not leak into policy or routing logic.
@@ -122,6 +122,8 @@ agent-harness-lab/
 │   ├── forbidden.json
 │   └── ambiguous.json
 ├── audits/
+├── scripts/
+│   └── mock-llm-server.ts    # Local mock server for testing the LLM pipeline without API costs
 ├── src/
 │   ├── index.ts              # CLI entry point and orchestration
 │   ├── schemas.ts            # Zod schemas for runtime validation
@@ -275,9 +277,9 @@ Every run produces a JSON audit log:
 
 This harness is intentionally minimal. It is an architectural experiment, not a framework. Here are natural evolution paths:
 
-### Real LLM Integration
+### Real LLM Integration (Implemented)
 
-The codebase already supports a real LLM classifier via `CLASSIFIER_PROVIDER=llm`. It uses standard `fetch` against an OpenAI-compatible chat completions endpoint. The rest of the pipeline remains unchanged because the LLM output is still validated by Zod and constrained by policy.
+The codebase supports a real LLM classifier via `CLASSIFIER_PROVIDER=llm`. It uses standard `fetch` against an OpenAI-compatible chat completions endpoint. The rest of the pipeline remains unchanged because the LLM output is still validated by Zod and constrained by policy.
 
 ### Human Approval
 
