@@ -1,7 +1,7 @@
 # Agent Harness Lab
 
 Companion repository for the article: **Before You Add an Agent, Build the Harness**.  
-Article link: [Before you Add an Agent, Build the Harness](https://andsoluciones.com/blog/before-you-add-an-agent-build-the-harness/).
+Article link: [Before You Add an Agent, Build the Harness](https://andsoluciones.com/blog/before-you-add-an-agent-build-the-harness/).
 
 A minimal AI decision harness that demonstrates a critical architectural principle:
 
